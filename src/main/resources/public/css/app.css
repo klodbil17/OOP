@@ -418,7 +418,7 @@ body.host { font-size: clamp(16px, 1.35vw, 26px); }
 .bar-col.correct .bar { opacity: 1; box-shadow: 0 0 0 4px var(--chalk), 0 0 28px rgba(242, 212, 107, 0.7); }
 .bar-col.correct .bar-count { color: var(--yellow); }
 .bar-name {
-  margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-top: 12px; min-height: 7.5em; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;
   font-weight: 700; font-size: 0.95em; line-height: 1.15; overflow-wrap: anywhere;
 }
 .bar-name .badge { width: 2em; height: 2em; border-radius: 50%; display: grid; place-items: center; background: var(--tc); color: var(--ink); font-family: var(--font-display); font-size: 1em; }
