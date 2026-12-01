@@ -3,29 +3,51 @@ package com.quizapp.web;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 /** Network helpers: LAN address discovery and the "is this the teacher's laptop" check. */
 public final class NetworkUtil {
     private NetworkUtil() {}
 
-    /** First site-local IPv4 of an up, non-loopback, non-virtual interface; "localhost" if none. */
+    /** LAN IP to show students: best candidate from the up, non-loopback, non-virtual interfaces; "localhost" if none. */
     public static String findLanIp() {
+        List<InetAddress> candidates = new ArrayList<>();
         try {
             for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
                 if (!ni.isUp() || ni.isLoopback() || ni.isVirtual()) continue;
                 String name = ni.getName().toLowerCase(Locale.ROOT);
                 if (name.startsWith("docker") || name.startsWith("veth") || name.startsWith("br-")
                         || name.startsWith("virbr") || name.startsWith("vmnet") || name.startsWith("vboxnet")) continue;
-                for (InetAddress a : Collections.list(ni.getInetAddresses())) {
-                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) return a.getHostAddress();
-                }
+                candidates.addAll(Collections.list(ni.getInetAddresses()));
             }
         } catch (Exception ignored) {
             // fall through to localhost
         }
-        return "localhost";
+        return pickLanIp(candidates);
+    }
+
+    /**
+     * Pure ordering rule: site-local IPv4 first (192.168.* then 10.* then 172.16-31.*), then any other
+     * non-loopback, non-link-local IPv4, otherwise "localhost".
+     */
+    static String pickLanIp(List<InetAddress> candidates) {
+        String best = null;
+        int bestRank = Integer.MAX_VALUE;
+        for (InetAddress a : candidates) {
+            if (!(a instanceof Inet4Address) || a.isLoopbackAddress() || a.isLinkLocalAddress()
+                    || a.isAnyLocalAddress() || a.isMulticastAddress()) continue;
+            byte[] b = a.getAddress();
+            int rank;
+            if (!a.isSiteLocalAddress()) rank = 3;
+            else if ((b[0] & 0xff) == 192) rank = 0;
+            else if ((b[0] & 0xff) == 10) rank = 1;
+            else rank = 2;
+            if (rank < bestRank) { bestRank = rank; best = a.getHostAddress(); }
+        }
+        return best == null ? "localhost" : best;
     }
 
     /** True when the address is 127.0.0.0/8 or ::1. */

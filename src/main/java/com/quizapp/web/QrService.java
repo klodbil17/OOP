@@ -25,7 +25,7 @@ public final class QrService {
         if (text.length() > MAX_TEXT) throw new IllegalArgumentException("Text too long (max " + MAX_TEXT + ")");
         try {
             BitMatrix m = new QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, 0, 0,
-                    Map.of(EncodeHintType.MARGIN, 2, EncodeHintType.ERROR_CORRECTION_LEVEL, ErrorCorrectionLevel.M));
+                    Map.of(EncodeHintType.MARGIN, 2, EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M));
             int scale = Math.max(1, TARGET_PX / m.getWidth());
             int w = m.getWidth() * scale, h = m.getHeight() * scale;
             BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);

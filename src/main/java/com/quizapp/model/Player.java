@@ -16,7 +16,7 @@ public class Player {
     private final Map<Integer, PlayerAnswer> answers = new HashMap<>();
     private int score;
     private int streak;
-    private boolean connected = false; // the web layer sets true when the socket attaches
+    private volatile boolean connected = false; // the web layer sets true when the socket attaches
 
     public Player(String nickname) { this.nickname = nickname; }
 
