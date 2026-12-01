@@ -26,9 +26,9 @@ class PlayerAndQuizTest {
         Player p = new Player("Ann");
         assertNotEquals(p.getId(), p.getToken());
         assertNotEquals(p.getId(), new Player("Ann").getId());
-        assertTrue(p.isConnected());
-        p.setConnected(false);
         assertFalse(p.isConnected());
+        p.setConnected(true);
+        assertTrue(p.isConnected());
     }
 
     @Test void quizValidation() {
