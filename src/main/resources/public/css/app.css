@@ -284,7 +284,7 @@ body[data-view="v-result"].is-wrong { background-image: radial-gradient(ellipse 
    HOST PAGE (projector)
    ============================================================= */
 body.host { font-size: clamp(16px, 1.35vw, 26px); }
-.host-wrap { min-height: 100vh; min-height: 100dvh; padding: 34px clamp(24px, 4vw, 70px) 40px; display: flex; flex-direction: column; }
+.host-wrap { min-height: 100vh; min-height: 100dvh; padding: 26px clamp(24px, 4vw, 70px) 30px; display: flex; flex-direction: column; }
 .host-wrap > .view { flex: 1; display: flex; flex-direction: column; }
 
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
@@ -336,7 +336,7 @@ body.host { font-size: clamp(16px, 1.35vw, 26px); }
 .dialog h2 { font-size: 1.5em; margin-bottom: 8px; }
 .dialog p { margin-bottom: 22px; overflow-wrap: anywhere; }
 .dialog .row { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
-.dialog .btn.ghost { color: var(--ink); box-shadow: inset 0 0 0 2px rgba(26, 42, 33, 0.35); }
+.panel .btn.ghost, .dialog .btn.ghost { color: var(--ink); box-shadow: inset 0 0 0 2px rgba(26, 42, 33, 0.35); }
 
 /* lobby */
 .lobby-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: start; flex: 1; }
@@ -387,13 +387,13 @@ body.host { font-size: clamp(16px, 1.35vw, 26px); }
 .pin-mini .url { font-size: 0.7em; color: var(--chalk-dim); }
 .q-count { font-family: var(--font-display); font-size: 1.3em; color: var(--chalk-dim); letter-spacing: 0.08em; }
 .q-main { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(10px, 2vw, 36px); }
-.host .marquee { font-size: clamp(1.5rem, 3.4vw, 4.2rem); margin: 22px 14px; }
+.host .marquee { font-size: clamp(1.5rem, 3.4vw, 4.2rem); margin: 16px 14px; }
 .host .marquee .q-meta { font-size: 0.34em; }
 .q-side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .q-side .answered { font-family: var(--font-display); font-size: 1.15em; text-align: center; line-height: 1.2; }
 .q-side .answered b { display: block; font-weight: 400; font-size: 1.6em; color: var(--yellow); }
 .host .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 8px; }
-.host .tile { font-size: clamp(1.2rem, 2.5vw, 3rem); min-height: clamp(56px, 9vh, 150px); padding-top: 0.35em; padding-bottom: 0.35em; }
+.host .tile { font-size: clamp(1.2rem, 2.5vw, 3rem); min-height: clamp(54px, 8.5vh, 150px); padding-top: 0.35em; padding-bottom: 0.35em; }
 .host .tile .badge { font-size: 0.9em; }
 .host .fib-hint { margin-top: 18px; text-align: center; font-size: clamp(1.4rem, 2.6vw, 3rem); font-weight: 700; color: var(--chalk-dim); padding: 26px; border: 4px dashed var(--line); border-radius: 22px; }
 .q-actions { margin-top: auto; padding-top: 20px; display: flex; justify-content: center; }
