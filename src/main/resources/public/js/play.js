@@ -97,7 +97,8 @@
       case 'lobby':
         $('#lobby-count').textContent = msg.playerCount != null
           ? `${msg.playerCount} player${msg.playerCount === 1 ? '' : 's'} in the room` : '';
-        setView('v-lobby');
+        // only switch views while still waiting; a late lobby broadcast must not interrupt a game
+        if (['v-join', 'v-connecting', 'v-lobby'].includes(document.body.dataset.view)) setView('v-lobby');
         break;
       case 'question':
         showQuestion(msg);

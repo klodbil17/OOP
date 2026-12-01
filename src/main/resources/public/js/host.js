@@ -9,6 +9,8 @@
   let stopTimer = null;
   let lastQ = null;      // last question message (kept for the reveal screen)
   let players = [];
+  let phase = 'lobby';   // 'lobby' | 'started' | 'ended': lobby messages only switch views while 'lobby'
+  let lastAnswered = 0;
   let pendingDelete = null;
 
   const banner = $('#banner');
@@ -70,7 +72,7 @@
       });
       game = { pin: g.pin, hostToken: g.hostToken, joinUrl: g.joinUrl };
       store(KEY, game);
-      players = [];
+      players = []; phase = 'lobby';
       openSocket();
       renderLobby({ players: [] });
       setView('v-lobby');
@@ -170,7 +172,7 @@
   function leaveGame() {
     closeSocket();
     store(KEY, undefined);
-    game = null; lastQ = null; players = [];
+    game = null; lastQ = null; players = []; phase = 'lobby';
     loadQuizzes();
   }
 
@@ -182,13 +184,16 @@
         if (m.pin) game.pin = m.pin;
         if (m.joinUrl) game.joinUrl = m.joinUrl;
         store(KEY, game);
-        renderLobby(m);
-        setView('v-lobby');
+        if (phase === 'lobby') { renderLobby(m); setView('v-lobby'); }
+        else if (phase === 'started') {
+          players = m.players || [];
+          if (document.body.dataset.view === 'v-question') renderProgress({ answered: lastAnswered, playerCount: players.length });
+        }
         break;
-      case 'question': renderQuestion(m); break;
+      case 'question': phase = 'started'; renderQuestion(m); break;
       case 'progress': renderProgress(m); break;
-      case 'reveal': renderReveal(m); break;
-      case 'end': renderEnd(m); break;
+      case 'reveal': phase = 'started'; renderReveal(m); break;
+      case 'end': phase = 'ended'; renderEnd(m); break;
       case 'error':
         // Typically: bad token / game gone after a restart.
         if (document.body.dataset.view === 'v-lobby' || !lastQ) {
@@ -277,6 +282,7 @@
   }
 
   function renderProgress(m) {
+    lastAnswered = m.answered;
     const a = $('#h-answered');
     clear(a);
     a.appendChild(el('b', { text: `${m.answered} / ${m.playerCount}` }));
@@ -306,9 +312,9 @@
       if (q.type === 'TF') { cls = i === 0 ? 'tile-d' : 'tile-b'; badge = i === 0 ? 'T' : 'F'; }
       else if (!isMcq) { cls = i === 0 ? 'tile-d' : 'tile-b'; badge = i === 0 ? '✓' : '✗'; }
       chart.appendChild(el('div', { class: `bar-col ${cls}${i === m.correctBucket ? ' correct' : ''}` },
-        el('div', { class: 'bar-area' },
+        el('div', { class: 'bar-area', style: `--h:${Math.round((c / max) * 82)}%` },
           el('div', { class: 'bar-count', text: String(c) }),
-          el('div', { class: 'bar', style: `height:${Math.max(2, Math.round((c / max) * 82))}%;animation-delay:${i * 0.08}s` })),
+          el('div', { class: 'bar', style: `animation-delay:${i * 0.08}s` })),
         el('div', { class: 'bar-name' }, el('span', { class: 'badge', text: badge }), el('span', { text: label }))));
     });
 
