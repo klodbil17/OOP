@@ -1,0 +1,17 @@
+{
+  "title": "General Trivia",
+  "questions": [
+    { "type": "MCQ", "text": "What is the capital of France?",
+      "options": ["Berlin", "Madrid", "Paris", "Rome"], "correctIndex": 2, "timeLimit": 15 },
+    { "type": "TF", "text": "The Great Wall of China is visible from the Moon with the naked eye.", "answer": false, "timeLimit": 15 },
+    { "type": "MCQ", "text": "Which ocean is the largest?",
+      "options": ["Atlantic", "Indian", "Arctic", "Pacific"], "correctIndex": 3, "timeLimit": 15 },
+    { "type": "FIB", "text": "How many continents are there on Earth? (write the number)", "answers": ["7", "seven"], "allowTypos": false, "timeLimit": 15 },
+    { "type": "MCQ", "text": "Who painted the Mona Lisa?",
+      "options": ["Leonardo da Vinci", "Pablo Picasso", "Vincent van Gogh", "Michelangelo"], "correctIndex": 0, "timeLimit": 20 },
+    { "type": "TF", "text": "A group of lions is called a pride.", "answer": true, "timeLimit": 15 },
+    { "type": "FIB", "text": "The largest mammal in the world is the ________ whale.", "answers": ["blue"], "allowTypos": false, "timeLimit": 20 },
+    { "type": "MCQ", "text": "How many sides does a hexagon have?",
+      "options": ["5", "6", "7", "8"], "correctIndex": 1, "timeLimit": 15 }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#213429">
+  <title>Quiz host</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="host">
+  <div id="banner" class="banner" role="status" hidden>Connection lost. Reconnecting&hellip;</div>
+
+  <div class="host-wrap">
+
+    <!-- QUIZ PICKER -->
+    <section id="v-quizzes" class="view" hidden>
+      <header class="topbar">
+        <div class="logo">QUIZ TIME<small>TEACHER CONSOLE</small></div>
+        <div class="top-actions">
+          <button id="import-toggle" class="btn secondary" type="button">Import quiz</button>
+        </div>
+      </header>
+
+      <div id="import-panel" class="panel" hidden>
+        <h2>Import a quiz</h2>
+        <p>Choose a <code>.json</code> file or paste the quiz JSON below.</p>
+        <div class="row">
+          <input id="import-file" type="file" accept=".json,application/json" aria-label="Quiz JSON file">
+        </div>
+        <textarea id="import-text" spellcheck="false" aria-label="Quiz JSON" placeholder='{ "title": "My quiz", "questions": [ { "type": "TF", "text": "…", "answer": true } ] }'></textarea>
+        <p id="import-error" class="error-msg" role="alert"></p>
+        <div class="row">
+          <button id="import-submit" class="btn" type="button">Upload quiz</button>
+          <button id="import-cancel" class="btn ghost" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <p id="picker-error" class="error-msg" role="alert" style="color:var(--wrong)"></p>
+      <div id="quiz-grid" class="quiz-grid"></div>
+      <div id="quiz-empty" class="empty" hidden>
+        <p class="headline">No quizzes yet</p>
+        <p class="sub">Import a quiz to get started.</p>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="v-lobby" class="view" hidden>
+      <header class="topbar">
+        <div class="logo">QUIZ TIME<small>JOIN THE GAME</small></div>
+        <button id="lobby-cancel" class="btn ghost small" type="button">Cancel game</button>
+      </header>
+      <div class="lobby-grid">
+        <div class="pin-strip">
+          <div class="pin-label">GAME PIN</div>
+          <div class="pin-big" id="l-pin"></div>
+          <div class="join-url" id="l-url"></div>
+          <div class="qr-box"><img id="l-qr" alt="QR code to join the game" width="300" height="300"></div>
+        </div>
+        <div>
+          <div class="players-head">
+            <h2>Players</h2>
+            <span class="players-count" id="l-count">0</span>
+          </div>
+          <div id="l-players" class="chips" aria-live="polite"></div>
+          <p id="l-empty" class="muted" style="font-size:1.3em">Waiting for players&hellip; scan the code or open the link on your phone.</p>
+          <div class="lobby-footer">
+            <button id="start-btn" class="btn huge" type="button" disabled>Start game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTION -->
+    <section id="v-question" class="view" hidden>
+      <div class="q-top">
+        <div class="pin-mini">
+          <img id="m-qr" alt="" width="64" height="64">
+          <div><small>GAME PIN</small><b id="m-pin"></b><div class="url" id="m-url"></div></div>
+        </div>
+        <div class="q-count" id="h-qcount"></div>
+      </div>
+      <div class="q-main">
+        <div class="marquee">
+          <div class="q-meta" id="h-meta"></div>
+          <div class="q-text" id="h-text"></div>
+        </div>
+        <div class="q-side">
+          <div class="timer" id="h-timer" style="--timer-size: clamp(110px, 14vw, 200px)" role="timer" aria-label="Time left"><span id="h-secs">0</span></div>
+          <div class="answered" id="h-answered" aria-live="polite"><b>0 / 0</b>answered</div>
+        </div>
+      </div>
+      <div id="h-answers"></div>
+      <div class="q-actions"><button id="skip-btn" class="btn secondary" type="button">Skip timer</button></div>
+    </section>
+
+    <!-- REVEAL -->
+    <section id="v-reveal" class="view" hidden>
+      <div class="q-top">
+        <div class="q-count" id="r-qcount"></div>
+        <div class="answer-banner"><small>Correct answer</small><span id="r-correct"></span></div>
+      </div>
+      <div class="reveal-grid" style="margin-top:22px">
+        <div>
+          <div class="reveal-q" id="r-text"></div>
+          <div class="chart" id="r-chart" role="img" aria-label="Answer distribution"></div>
+        </div>
+        <div class="board-side">
+          <h2>Top 5</h2>
+          <ol class="board" id="r-board"></ol>
+        </div>
+      </div>
+      <div class="reveal-actions"><button id="next-btn" class="btn huge" type="button">Next question</button></div>
+    </section>
+
+    <!-- END -->
+    <section id="v-end" class="view" hidden>
+      <header class="topbar" style="justify-content:center">
+        <div class="logo" style="text-align:center">FINAL RESULTS</div>
+      </header>
+      <div class="podium" id="e-podium"></div>
+      <div class="final-list">
+        <h2>Full ranking</h2>
+        <ol class="board" id="e-board"></ol>
+      </div>
+      <div class="end-actions">
+        <a id="csv-link" class="btn" href="#" download>Download results (CSV)</a>
+        <button id="back-btn" class="btn secondary" type="button">Back to quizzes</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- in-page confirm (no window.confirm) -->
+  <div id="confirm" class="overlay" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+      <h2 id="confirm-title">Delete quiz?</h2>
+      <p id="confirm-msg"></p>
+      <div class="row">
+        <button id="confirm-no" class="btn ghost small" type="button">Keep it</button>
+        <button id="confirm-yes" class="btn danger small" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>

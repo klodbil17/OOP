@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#213429">
+  <title>Join the quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="student">
+  <div id="banner" class="banner" role="status" hidden>Connection lost. Reconnecting&hellip;</div>
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <main class="phone">
+    <div class="brand display">QUIZ TIME<small>JOIN FROM YOUR PHONE</small></div>
+
+    <!-- JOIN -->
+    <section id="v-join" class="view stack" hidden>
+      <form id="join-form" class="card" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="pin">Game PIN</label>
+          <input id="pin" class="input pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="nick">Your nickname</label>
+          <input id="nick" class="input" maxlength="20" placeholder="e.g. Captain Quiz" autocomplete="off" autocapitalize="words" required>
+        </div>
+        <p id="join-error" class="error-msg" role="alert"></p>
+        <button id="join-btn" class="btn block" type="submit">Join game</button>
+      </form>
+    </section>
+
+    <!-- CONNECTING -->
+    <section id="v-connecting" class="view stack center" hidden>
+      <p class="headline">Connecting&hellip;</p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="v-lobby" class="view stack center" hidden>
+      <div class="check-circle" aria-hidden="true">&#10003;</div>
+      <h1 class="headline">You're in!</h1>
+      <p class="sub">Watch the board.<br>The teacher will start the game.</p>
+      <p class="pill" id="lobby-name"></p>
+      <p class="muted" id="lobby-count"></p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- QUESTION -->
+    <section id="v-question" class="view stack" hidden>
+      <div class="q-head">
+        <span class="count" id="q-count"></span>
+        <span class="secs" id="q-secs" aria-hidden="true"></span>
+      </div>
+      <div class="tbar" id="q-bar" aria-hidden="true"><i></i></div>
+      <div class="marquee"><p class="q-text" id="q-text"></p></div>
+      <div id="q-answers"></div>
+    </section>
+
+    <!-- LOCKED -->
+    <section id="v-locked" class="view stack center" hidden>
+      <div class="check-circle" aria-hidden="true">&#128274;</div>
+      <h1 class="headline">Answer locked in</h1>
+      <p class="sub">Eyes on the board.<br>Results are coming up.</p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="v-result" class="view stack center" hidden>
+      <p class="result-badge" id="r-badge"></p>
+      <p class="points" id="r-points"></p>
+      <p class="muted" id="r-points-label">points</p>
+      <div class="stats">
+        <div class="stat"><b id="r-rank"></b><span>Rank</span></div>
+        <div class="stat"><b id="r-score"></b><span>Score</span></div>
+        <div class="stat"><b id="r-streak"></b><span>Streak</span></div>
+      </div>
+      <div class="correct-box" id="r-correct-box">
+        <small>Correct answer</small>
+        <strong id="r-correct"></strong>
+      </div>
+      <p class="muted" style="margin-top:18px">Next question coming up&hellip;</p>
+    </section>
+
+    <!-- END -->
+    <section id="v-end" class="view stack center" hidden>
+      <p class="sub" style="margin-top:0">Game over</p>
+      <h1 class="headline" id="e-rank"></h1>
+      <p class="points" id="e-score"></p>
+      <p class="muted" id="e-of"></p>
+      <ol class="mini-podium" id="e-top"></ol>
+      <button id="again-btn" class="btn secondary block" type="button" style="margin-top:22px">Join another game</button>
+    </section>
+
+    <!-- KICKED -->
+    <section id="v-kicked" class="view stack center" hidden>
+      <h1 class="headline">You were removed</h1>
+      <p class="sub">The teacher removed you from this game.</p>
+      <button id="kicked-btn" class="btn secondary block" type="button" style="margin-top:22px">Back to join</button>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>

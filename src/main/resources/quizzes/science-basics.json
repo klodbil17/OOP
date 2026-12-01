@@ -1,0 +1,19 @@
+{
+  "title": "Science Basics",
+  "questions": [
+    { "type": "MCQ", "text": "Which part of a plant cell makes food from sunlight?",
+      "options": ["Mitochondria", "Chloroplast", "Nucleus", "Ribosome"], "correctIndex": 1, "points": 1000, "timeLimit": 20 },
+    { "type": "TF", "text": "Water boils at 100 °C at sea level.", "answer": true, "timeLimit": 15 },
+    { "type": "FIB", "text": "Plants make food through ________.", "answers": ["photosynthesis"], "allowTypos": true, "timeLimit": 25 },
+    { "type": "MCQ", "text": "Which planet is known as the Red Planet?",
+      "options": ["Venus", "Jupiter", "Mars", "Mercury"], "correctIndex": 2, "timeLimit": 15 },
+    { "type": "TF", "text": "Sound travels faster in space than in air.", "answer": false, "timeLimit": 15 },
+    { "type": "MCQ", "text": "What gas do humans need to breathe in to live?",
+      "options": ["Carbon dioxide", "Nitrogen", "Helium", "Oxygen"], "correctIndex": 3, "timeLimit": 15 },
+    { "type": "FIB", "text": "The force that pulls objects toward the Earth is called ________.", "answers": ["gravity"], "allowTypos": true, "timeLimit": 20 },
+    { "type": "MCQ", "text": "What is the chemical symbol for water?",
+      "options": ["O2", "H2O", "CO2", "HO"], "correctIndex": 1, "timeLimit": 15 },
+    { "type": "TF", "text": "The human heart has four chambers.", "answer": true, "timeLimit": 15 },
+    { "type": "FIB", "text": "What is the closest star to the Earth?", "answers": ["sun", "the sun"], "allowTypos": false, "timeLimit": 20 }
+  ]
+}
